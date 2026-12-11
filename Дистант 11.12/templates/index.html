@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Регистрация в IT-клубе</title>
+</head>
+<body>
+  <h1>Регистрация участника IT-клуба</h1>
+
+  {% if error %}
+  <p style="color: red;">{{ error }}</p>
+  {% endif %}
+
+  <form action="/result" method="POST">
+    <p>
+      <label>Имя:</label><br>
+      <input type="text" name="username" value="{{ form.username if form else '' }}" required>
+    </p>
+    <p>
+      <label>Возраст:</label><br>
+      <input type="number" name="age" value="{{ form.age if form else '' }}" required>
+    </p>
+    <p>
+      <label>Направление:</label><br>
+      <select name="direction" required>
+        {% for d in ["Python", "Web-разработка", "Тестирование"] %}
+        <option value="{{ d }}" {% if form and form.direction == d %}selected{% endif %}>{{ d }}</option>
+        {% endfor %}
+      </select>
+    </p>
+    <p>
+      <label>Цель участия:</label><br>
+      <textarea name="goal" rows="4" cols="40" required>{{ form.goal if form else '' }}</textarea>
+    </p>
+    <button type="submit">Отправить заявку</button>
+  </form>
+
+  <p><a href="/applications">Посмотреть все заявки</a></p>
+</body>
+</html>
